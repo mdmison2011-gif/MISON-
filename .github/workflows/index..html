@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MISON - Professional Photo Editor, Video Editor and Graphic Designer.">
+<title>MISON | Creative Freelancer</title>
+
+<style>
+:root {
+  --bg:#080b14;
+  --card:#111827;
+  --accent:#00e5ff;
+  --purple:#8657ff;
+  --text:#ffffff;
+  --muted:#aab5c8;
+  --border:#263249;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  line-height:1.7;
+}
+
+.container {
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#080b14f5;
+  border-bottom:1px solid var(--border);
+}
+
+nav {
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:29px;
+  font-weight:900;
+  color:var(--accent);
+  letter-spacing:2px;
+}
+
+nav ul {
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--accent);
+}
+
+.menu {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(circle at 80% 35%,#25205a,transparent 40%),
+    radial-gradient(circle at 10% 80%,#073b4b,transparent 35%);
+}
+
+.hero-content {
+  max-width:750px;
+}
+
+.tag {
+  color:var(--accent);
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(42px,7vw,75px);
+  line-height:1.15;
+  margin:20px 0;
+}
+
+.hero h1 span,
+.heading span {
+  color:var(--accent);
+}
+
+.hero p {
+  max-width:650px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:28px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--accent);
+  color:#080b14;
+  padding:12px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 20px #00e5ff55;
+}
+
+.outline {
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--accent);
+}
+
+section {
+  padding:85px 0;
+}
+
+.heading {
+  text-align:center;
+  font-size:37px;
+  margin-bottom:45px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:23px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:27px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:var(--accent);
+  box-shadow:0 8px 30px #00e5ff12;
+}
+
+.card h3 {
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.card p {
+  color:var(--muted);
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.experience {
+  font-size:55px;
+  font-weight:900;
+  color:var(--accent);
+}
+
+.skill-line {
+  height:8px;
+  background:#29354a;
+  border-radius:20px;
+  margin-top:18px;
+  overflow:hidden;
+}
+
+.skill-line div {
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--purple));
+  border-radius:20px;
+}
+
+.icon {
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.process {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.process-number {
+  color:var(--accent);
+  font-size:35px;
+  font-weight:bold;
+}
+
+.filters {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.filters button {
+  padding:10px 22px;
+  margin:5px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background:var(--accent);
+  color:#080b14;
+}
+
+.project {
+  padding:0;
+  overflow:hidden;
+}
+
+.project img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.project-info {
+  padding:20px;
+}
+
+.project-info h3 {
+  color:var(--accent);
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.contact-info p {
+  margin:20px 0;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.contact-info a {
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  background:#080b14;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:7px;
+  font-size:15px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline:none;
+  border-color:var(--accent);
+}
+
+.contact-form textarea {
+  height:130px;
+  resize:vertical;
+}
+
+.contact-form button {
+  width:100%;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+}
+
+footer {
+  background:#05070d;
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+footer .logo {
+  margin-bottom:10px;
+}
+
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:white;
+  padding:12px 20px;
+  border-radius:40px;
+  text-decoration:none;
+  font-weight:bold;
+  z-index:99;
+}
+
+@media(max-width:768px) {
+  .menu {
+    display:block;
+  }
+
+  nav ul {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    background:#111827;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+    gap:18px;
+  }
+
+  nav ul.show {
+    display:flex;
+  }
+
+  .grid,
+  .about-grid,
+  .contact-grid,
+  .process {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    min-height:75vh;
+  }
+
+  .heading {
+    font-size:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<div class="container">
+<nav>
+  <div class="logo">MISON.</div>
+
+  <button class="menu" id="menu">☰</button>
+
+  <ul id="nav">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container hero-content">
+
+  <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+  <h1>
+    I'M <span>MISON</span><br>
+    Creative Freelancer
+  </h1>
+
+  <p>
+    Professional Photo Editor, Video Editor &
+    Graphic Designer with 2 years of experience.
+    I turn creative ideas into beautiful visual experiences
+    through quality, dedication and attention to detail.
+  </p>
+
+  <a href="#projects" class="btn">Explore My Work</a>
+  <a href="#contact" class="btn outline">Hire Me</a>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+<h2 class="heading">About <span>Me</span></h2>
+
+<div class="about-grid">
+
+  <div class="card">
+    <div class="experience">02+</div>
+    <h3>Years of Experience</h3>
+    <p>
+      I am a creative freelancer specializing in
+      photo editing, video editing and graphic design.
+      I have 2 years of experience creating visual content
+      with creativity and attention to detail.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>My Professional Approach</h3>
+    <p>
+      I believe every project deserves proper care.
+      Before starting, I carefully understand the client's
+      requirements. I focus on quality, creativity,
+      accuracy and client satisfaction.
+      My goal is to deliver work that meets expectations
+      and builds long-term trust.
+    </p>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+
+<h2 class="heading">My <span>Skills</span></h2>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>Photo Editing</h3>
+    <p>Photo retouching, background editing and color correction.</p>
+    <div class="skill-line">
+      <div style="width:90%"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Video Editing</h3>
+    <p>Video transitions, reels, shorts and creative editing.</p>
+    <div class="skill-line">
+      <div style="width:85%"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Graphic Design</h3>
+    <p>Logo, banner, poster and social media design.</p>
+    <div class="skill-line">
+      <div style="width:88%"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+
+<h2 class="heading">My <span>Services</span></h2>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="icon">📸</div>
+    <h3>Photo Editing</h3>
+    <p>
+      Professional photo retouching, background removal,
+      color grading, image enhancement and creative editing.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🎬</div>
+    <h3>Video Editing</h3>
+    <p>
+      Social media reels, YouTube Shorts, promotional videos,
+      smooth transitions and creative video production.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="icon">🎨</div>
+    <h3>Graphic Design</h3>
+    <p>
+      Professional logo, YouTube thumbnail, social media banner,
+      poster, flyer and creative graphic design.
+    </p>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- WORK PROCESS -->
+<section>
+<div class="container">
+
+<h2 class="heading">Why Choose <span>Me?</span></h2>
+
+<div class="process">
+
+  <div class="card">
+    <div class="process-number">01</div>
+    <h3>Quality & Creativity</h3>
+    <p>
+      Every project receives careful attention
+      to detail and creative effort.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="process-number">02</div>
+    <h3>Client Satisfaction</h3>
+    <p>
+      I value client instructions, feedback
+      and project requirements.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="process-number">03</div>
+    <h3>Responsible Delivery</h3>
+    <p>
+      I work responsibly and aim to complete
+      projects within the agreed deadline.
+    </p>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+
+<h2 class="heading">My <span>Portfolio</span></h2>
+
+<div class="filters">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="photo">Photo</button>
+  <button data-filter="video">Video</button>
+  <button data-filter="graphic">Graphic</button>
+</div>
+
+<div class="grid">
+
+  <div class="card project" data-category="photo">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Photo editing example">
+    <div class="project-info">
+      <h3>Photo Editing</h3>
+      <p>Creative Photo Retouching</p>
+    </div>
+  </div>
+
+  <div class="card project" data-category="video">
+    <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=600" alt="Video editing example">
+    <div class="project-info">
+      <h3>Video Editing</h3>
+      <p>Creative Video Production</p>
+    </div>
+  </div>
+
+  <div class="card project" data-category="graphic">
+    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600" alt="Graphic design example">
+    <div class="project-info">
+      <h3>Graphic Design</h3>
+      <p>Creative Graphic Artwork</p>
+    </div>
+  </div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+<h2 class="heading">Contact <span>Me</span></h2>
+
+<div class="contact-grid">
+
+  <div class="card contact-info">
+    <h3>Let's Work Together!</h3>
+
+    <p>📧 Email:
+      <a href="mailto:mdmison2011@gmail.com">
+        mdmison2011@gmail.com
+      </a>
+    </p>
+
+    <p>📱 WhatsApp:
+      <a href="https://wa.me/8801749129615" target="_blank">
+        01749129615
+      </a>
+    </p>
+
+    <p>📍 Location: Bangladesh</p>
+
+    <p>
+      Have a creative project in mind?
+      Send me a message. Let's work together
+      to make your ideas a reality.
+    </p>
+
+    <a class="btn" href="https://wa.me/8801749129615" target="_blank">
+      Chat on WhatsApp
+    </a>
+  </div>
+
+  <form class="card contact-form" id="contactForm">
+
+    <input type="text" id="name"
+      placeholder="Your Name" required>
+
+    <input type="email" id="email"
+      placeholder="Your Email" required>
+
+    <input type="text" id="subject"
+      placeholder="Project Subject" required>
+
+    <textarea id="message"
+      placeholder="Describe Your Project..." required></textarea>
+
+    <button type="submit" class="btn">
+      Send Message
+    </button>
+
+  </form>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">MISON.</div>
+  <p>Creative Freelancer | Photo Editor | Video Editor | Graphic Designer</p>
+  <p>© 2026 MISON. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/8801749129615"
+   target="_blank">
+   WhatsApp
+</a>
+
+<script>
+
+// Mobile Menu
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+menu.addEventListener("click", () => {
+  nav.classList.toggle("show");
+});
+
+document.querySelectorAll("#nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("show");
+  });
+});
+
+// Portfolio Filter
+const buttons = document.querySelectorAll(".filters button");
+const projects = document.querySelectorAll(".project");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    projects.forEach(project => {
+      project.style.display =
+        filter === "all" ||
+        project.dataset.category === filter
+        ? "block" : "none";
+    });
+
+  });
+});
+
+// Contact Form to WhatsApp
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const subject = document.getElementById("subject").value;
+  const message = document.getElementById("message").value;
+
+  const phone = "8801749129615";
+
+  const text =
+`Hello MISON!
+
+Name: ${name}
+Email: ${email}
+Subject: ${subject}
+Message: ${message}`;
+
+  window.open(
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+
+});
+
+</script>
+
+</body>
+</html>
